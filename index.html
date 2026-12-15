@@ -482,40 +482,6 @@
       color: var(--text-secondary);
     }
 
-    /* Demo License Verification Sandbox */
-    .verify-banner {
-      margin-top: 32px;
-      background: #ffffff;
-      border: 1px solid #c7d2fe;
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .verify-info h4 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .verify-info p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    .verify-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
     .input-field {
       padding: 10px 12px;
       border: 1px solid var(--border-strong);
@@ -529,20 +495,6 @@
     .input-field:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
-
-    .verify-result {
-      width: 100%;
-      font-size: 13.5px;
-      padding: 10px 14px;
-      border-radius: 9px;
-      background: #f1f5f9;
-      color: var(--text-secondary);
-      display: none;
-    }
-
-    .verify-result.show {
-      display: block;
     }
 
     /* FAQ */
@@ -710,11 +662,6 @@
       color: var(--text-secondary);
       margin-bottom: 12px;
     }
-
-    .copy-row {
-      display: flex;
-      gap: 8px;
-    }
   </style>
 </head>
 <body>
@@ -862,20 +809,6 @@
           <p data-i18n="step3Desc">輸入授權碼後按下「啟用」，即可立即解鎖無限標籤、全部圖卡主題與無浮水印匯出。</p>
         </div>
       </div>
-
-      <!-- 單次核銷與狀態模擬測試器（針對本機生成之 7 天體驗碼） -->
-      <div class="verify-banner">
-        <div class="verify-info">
-          <h4 data-i18n="simTitle">7 天體驗碼單次核銷與狀態測試（本機模擬器）</h4>
-          <p data-i18n="simDesc">免費領取 7 天體驗碼後，可在此模擬擴充功能首次啟用（綁定單一裝置 ID，用過一次即不可給其他帳號重複啟用）。</p>
-        </div>
-        <div class="verify-controls">
-          <input type="text" id="simCodeInput" class="input-field" placeholder="SNAP-7D-XXXXXX" />
-          <input type="text" id="simClientInput" class="input-field" value="device-A01" style="width: 125px;" />
-          <button type="button" class="btn btn-primary" style="width: auto;" onclick="simulateActivate()" data-i18n="simBtn">測試啟用核銷</button>
-        </div>
-        <div id="verifyResult" class="verify-result"></div>
-      </div>
     </div>
   </section>
 
@@ -940,10 +873,7 @@
           <p style="font-weight: 700; color: var(--success);" id="successHeadline">7 天體驗碼已生成！請複製並貼入 SnapClip 側邊欄：</p>
           <div class="key-code" id="generatedKeyDisplay">SNAP-7D-XXXXXX</div>
           <p class="key-meta" id="generatedKeyMeta">方案：7 天免費體驗 · 首次啟用起算 7 天 · 限單一帳號啟用 1 次</p>
-          <div class="copy-row">
-            <button type="button" class="btn btn-primary" onclick="copyGeneratedKey()" id="copyKeyBtn">複製體驗碼</button>
-            <button type="button" class="btn btn-outline" onclick="fillToSimulator()" id="sendToSimBtn">帶入下方測試啟用</button>
-          </div>
+          <button type="button" class="btn btn-primary" onclick="copyGeneratedKey()" id="copyKeyBtn">複製體驗碼</button>
         </div>
       </div>
     </div>
@@ -992,9 +922,6 @@
         step2Desc: "點擊瀏覽器工具列的 SnapClip 圖示打開側邊欄，點選右上角「升級 PRO」按鈕。",
         step3Title: "貼上並啟用",
         step3Desc: "輸入授權碼後按下「啟用」，即可立即解鎖無限標籤、全部圖卡主題與無浮水印匯出。",
-        simTitle: "7 天體驗碼單次核銷與狀態測試（本機模擬器）",
-        simDesc: "免費領取 7 天體驗碼後，可在此模擬擴充功能首次啟用（綁定單一裝置 ID，用過一次即不可給其他帳號重複啟用）。",
-        simBtn: "測試啟用核銷",
         faqTitle: "常見問題",
         faqSubtitle: "關於體驗天數計算、單一裝置綁定與免費版權限的說明",
         faq1Q: "Q1：免費體驗碼什麼時候開始計算 7 天？",
@@ -1018,8 +945,7 @@
         errTrialClaimed: "此 Email 已領取過 7 天免費體驗碼，請直接啟用或選擇付費方案。",
         successHeadline: "7 天體驗碼已生成！請複製並貼入 SnapClip 側邊欄：",
         copyKeyBtn: "複製體驗碼",
-        copiedBtn: "已複製！",
-        sendToSimBtn: "帶入下方測試啟用"
+        copiedBtn: "已複製！"
       },
       en: {
         navPricing: "Pricing",
@@ -1062,9 +988,6 @@
         step2Desc: "Open the SnapClip side panel in your browser and click \"UPGRADE PRO\" in the top-right corner.",
         step3Title: "Paste & Activate",
         step3Desc: "Enter your license key and click \"Activate\" to unlock unlimited tags, all themes, and watermark-free exports.",
-        simTitle: "7-Day Trial Key Simulator (Local Verification Demo)",
-        simDesc: "After generating a free 7-day trial key, test activating it here. Each key binds to one device ID on first use.",
-        simBtn: "Test Activation",
         faqTitle: "Frequently Asked Questions",
         faqSubtitle: "Details on trial duration, single-device binding, and Free plan access",
         faq1Q: "Q1: When does the 7-day free trial start counting?",
@@ -1088,8 +1011,7 @@
         errTrialClaimed: "This email has already claimed a 7-day trial key. Please activate your existing key or choose a paid plan.",
         successHeadline: "7-Day Trial Key Generated! Copy and paste into SnapClip:",
         copyKeyBtn: "Copy Key",
-        copiedBtn: "Copied!",
-        sendToSimBtn: "Test in Simulator Below"
+        copiedBtn: "Copied!"
       }
     };
 
@@ -1195,7 +1117,6 @@
       document.getElementById("successHeadline").textContent = dict.successHeadline;
       document.getElementById("generatedKeyDisplay").textContent = code;
       document.getElementById("copyKeyBtn").textContent = dict.copyKeyBtn;
-      document.getElementById("sendToSimBtn").textContent = dict.sendToSimBtn;
 
       if (currentLang === "zh") {
         document.getElementById("generatedKeyMeta").textContent =
@@ -1212,84 +1133,20 @@
       document.getElementById("copyKeyBtn").textContent = TEXTS[currentLang].copiedBtn;
     }
 
-    function fillToSimulator() {
-      document.getElementById("simCodeInput").value = lastGeneratedCode;
-      closeModal();
-      document.getElementById("steps").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function simulateActivate() {
-      const code = document.getElementById("simCodeInput").value.trim().toUpperCase();
-      const clientId = document.getElementById("simClientInput").value.trim() || "device-A01";
-      const resEl = document.getElementById("verifyResult");
-      resEl.classList.add("show");
-
-      if (!code) {
-        resEl.style.background = "#fef2f2";
-        resEl.style.color = "#dc2626";
-        resEl.textContent = currentLang === "zh" ? "請先輸入體驗碼。" : "Please enter a trial key first.";
-        return;
-      }
-
-      const db = getDb();
-      const lic = db.licenses[code];
-
-      if (!lic) {
-        resEl.style.background = "#fef2f2";
-        resEl.style.color = "#dc2626";
-        resEl.textContent = currentLang === "zh"
-          ? `驗證失敗：找不到體驗碼 ${code}（請先在上方免費領取）。`
-          : `Verification failed: Trial key ${code} not found. Generate one above first.`;
-        return;
-      }
-
-      const now = Date.now();
-
-      if (lic.status === "unused") {
-        lic.status = "active";
-        lic.boundClientId = clientId;
-        lic.activatedAt = new Date(now).toISOString();
-        lic.expiresAt = new Date(now + lic.durationDays * 86400 * 1000).toISOString();
-        saveDb(db);
-
-        resEl.style.background = "#ecfdf5";
-        resEl.style.color = "#065f46";
-        resEl.textContent = currentLang === "zh"
-          ? `首次啟用成功！已綁定裝置「${clientId}」，此體驗碼不可再給其他裝置使用。到期時間：${new Date(lic.expiresAt).toLocaleString("zh-TW")}`
-          : `Activated! Bound to device "${clientId}". This trial key can no longer be used by another account. Expires: ${new Date(lic.expiresAt).toLocaleString("en-US")}`;
-        return;
-      }
-
-      if (lic.boundClientId !== clientId) {
-        resEl.style.background = "#fef2f2";
-        resEl.style.color = "#dc2626";
-        resEl.textContent = currentLang === "zh"
-          ? `拒絕啟用：此體驗碼已使用並綁定於「${lic.boundClientId}」，無法在「${clientId}」重複啟用。`
-          : `Rejected: This key was already redeemed by "${lic.boundClientId}" and cannot be used on "${clientId}".`;
-        return;
-      }
-
-      if (lic.expiresAt && now > Date.parse(lic.expiresAt)) {
-        lic.status = "expired";
-        saveDb(db);
-        resEl.style.background = "#fffbeb";
-        resEl.style.color = "#b45309";
-        resEl.textContent = currentLang === "zh"
-          ? "體驗已過期：已自動切換回免費版。"
-          : "Trial expired: Reverted to Free plan.";
-        return;
-      }
-
-      resEl.style.background = "#eef2ff";
-      resEl.style.color = "#4338ca";
-      resEl.textContent = currentLang === "zh"
-        ? `狀態有效（同裝置重新驗證通過）：綁定「${clientId}」，到期時間：${new Date(lic.expiresAt).toLocaleString("zh-TW")}`
-        : `Valid status (same device re-verified): Bound to "${clientId}". Expires: ${new Date(lic.expiresAt).toLocaleString("en-US")}`;
-    }
-
     document.getElementById("checkoutModal").addEventListener("click", (e) => {
       if (e.target.id === "checkoutModal") closeModal();
     });
   </script>
 </body>
 </html>
+```[cite: 10]
+
+---
+
+### 上架前快速對照檢查
+
+* **頁面乾淨度：** 已移除「7 天體驗碼單次核銷與狀態測試（本機模擬器）」方塊與 `simulateActivate()` 函式，顧客只會看到方案對比、3 步驟啟用教學與常見問題[cite: 9, 10]。
+* **7 天體驗碼領取流程：** 點擊「免費領取體驗碼」仍會彈出 Email 輸入框並產生 `SNAP-7D-XXXXXX`，方便直接複製貼進擴充功能側邊欄啟用[cite: 10]。
+* **GitHub Pages 更新後別忘了清快取：** 提交到 `main` 分支並等部署完成後，用無痕視窗或按 `Ctrl + F5` / `Cmd + Shift + R` 確認該測試方塊已經消失。
+
+<FollowUp label="需要我幫你把擴充功能 zip 打包前最後的 manifest.json / sidepanel.html 路徑也一起檢查一遍嗎？" query="請幫我檢查上架前 manifest.json 與 sidepanel.html 的連結與設定是否完整。"/>
