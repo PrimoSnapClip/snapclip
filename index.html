@@ -1141,12 +1141,3 @@
 </html>
 ```[cite: 10]
 
----
-
-### 上架前快速對照檢查
-
-* **頁面乾淨度：** 已移除「7 天體驗碼單次核銷與狀態測試（本機模擬器）」方塊與 `simulateActivate()` 函式，顧客只會看到方案對比、3 步驟啟用教學與常見問題[cite: 9, 10]。
-* **7 天體驗碼領取流程：** 點擊「免費領取體驗碼」仍會彈出 Email 輸入框並產生 `SNAP-7D-XXXXXX`，方便直接複製貼進擴充功能側邊欄啟用[cite: 10]。
-* **GitHub Pages 更新後別忘了清快取：** 提交到 `main` 分支並等部署完成後，用無痕視窗或按 `Ctrl + F5` / `Cmd + Shift + R` 確認該測試方塊已經消失。
-
-<FollowUp label="需要我幫你把擴充功能 zip 打包前最後的 manifest.json / sidepanel.html 路徑也一起檢查一遍嗎？" query="請幫我檢查上架前 manifest.json 與 sidepanel.html 的連結與設定是否完整。"/>
